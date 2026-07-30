@@ -1,0 +1,51 @@
+[
+  {
+    "case_id": "same_sender_angle_brackets",
+    "group": "same_sender_john_gmail",
+    "raw_sender": "John Doe <john@example.com>",
+    "expected_canonical_sender": "john@example.com",
+    "expected_identity_confidence": "HIGH"
+  },
+  {
+    "case_id": "same_sender_plain_email",
+    "group": "same_sender_john_gmail",
+    "raw_sender": "john@example.com",
+    "expected_canonical_sender": "john@example.com",
+    "expected_identity_confidence": "HIGH"
+  },
+  {
+    "case_id": "same_sender_uppercase_email",
+    "group": "same_sender_john_gmail",
+    "raw_sender": "john@example.com",
+    "expected_canonical_sender": "john@example.com",
+    "expected_identity_confidence": "HIGH"
+  },
+  {
+    "case_id": "same_sender_spaced_email",
+    "group": "same_sender_john_gmail",
+    "raw_sender": "   john@example.com   ",
+    "expected_canonical_sender": "john@example.com",
+    "expected_identity_confidence": "HIGH"
+  },
+  {
+    "case_id": "different_sender_other_domain",
+    "group": "different_sender_john_company",
+    "raw_sender": "John Doe <john@example.org>",
+    "expected_canonical_sender": "john@example.org",
+    "expected_identity_confidence": "HIGH"
+  },
+  {
+    "case_id": "different_sender_other_person",
+    "group": "different_sender_jane_gmail",
+    "raw_sender": "Jane Doe <jane@example.com>",
+    "expected_canonical_sender": "jane@example.com",
+    "expected_identity_confidence": "HIGH"
+  },
+  {
+    "case_id": "name_only_low_confidence",
+    "group": "name_only_john",
+    "raw_sender": "John Doe",
+    "expected_canonical_sender": "john doe",
+    "expected_identity_confidence": "LOW"
+  }
+]

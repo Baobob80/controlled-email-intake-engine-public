@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "controlled-email-intake.output.v0.5.schema.json",
+  "title": "Controlled Email Intake Output (v0.5)",
+  "type": "object",
+  "required": [
+    "output_version",
+    "requires_human_approval",
+    "ai_assessment",
+    "human_decision",
+    "audit"
+  ],
+  "properties": {
+    "output_version": {
+      "const": "v0.5"
+    },
+    "requires_human_approval": {
+      "const": true
+    },
+    "ai_assessment": {
+      "type": "object",
+      "required": [
+        "risk",
+        "recommendation",
+        "draft_reply",
+        "policy_refs",
+        "decision_trace"
+      ],
+      "properties": {
+        "risk": {
+          "type": "object",
+          "required": [
+            "overall_severity",
+            "signals",
+            "blocked",
+            "block_reasons"
+          ],
+          "properties": {
+            "overall_severity": {
+              "enum": ["none", "low", "medium", "high", "critical"]
+            },
+            "signals": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/riskSignal"
+              }
+            },
+            "blocked": {
+              "type": "boolean"
+            },
+            "block_reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "recommendation": {
+          "type": "object",
+          "required": [
+            "recommended_action",
+            "routing",
+            "rationale"
+          ],
+          "properties": {
+            "recommended_action": {
+              "enum": [
+                "reply",
+                "request_more_info",
+                "escalate",
+                "do_not_reply",
+                "manual_review"
+              ]
+            },
+            "routing": {
+              "enum": [
+                "owner",
+                "legal",
+                "security",
+                "billing",
+                "support",
+                "hr",
+                "manual_review"
+              ]
+            },
+            "rationale": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "draft_reply": {
+          "type": "object",
+          "required": ["enabled", "text"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "policy_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/policyRef"
+          }
+        },
+        "decision_trace": {
+          "$ref": "#/$defs/decisionTrace"
+        }
+      },
+      "additionalProperties": false
+    },
+    "human_decision": {
+      "type": "object",
+      "required": ["status", "reviewer", "decision", "notes"],
+      "properties": {
+        "status": {
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "reviewer": {
+          "type": ["string", "null"]
+        },
+        "decision": {
+          "enum": [
+            "reply",
+            "request_more_info",
+            "escalate",
+            "do_not_reply",
+            "manual_review",
+            null
+          ]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "decision_source",
+        "contract_version",
+        "audit_record"
+      ],
+      "properties": {
+        "decision_source": {
+          "const": "ai_pending_human"
+        },
+        "contract_version": {
+          "const": "v0.5"
+        },
+        "audit_record": {
+          "$ref": "#/$defs/aiAuditRecord"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "riskSignal": {
+      "type": "object",
+      "required": ["code", "severity", "evidence"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "policyRef": {
+      "type": "object",
+      "required": ["id", "title", "version", "doc_path"],
+      "properties": {
+        "id": {
+          "enum": [
+            "POLICY.SECURITY.CREDENTIALS",
+            "POLICY.LEGAL.THREATS",
+            "POLICY.QUALITY.INSUFFICIENT_CONTEXT",
+            "POLICY.SUPPORT.INVOICE_RESEND"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "const": "v0.1"
+        },
+        "doc_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "decisionTrace": {
+      "type": "object",
+      "required": [
+        "signals_detected",
+        "rules_triggered",
+        "policies_referenced",
+        "recommendation_basis"
+      ],
+      "properties": {
+        "signals_detected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules_triggered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "policies_referenced": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "POLICY.SECURITY.CREDENTIALS",
+              "POLICY.LEGAL.THREATS",
+              "POLICY.QUALITY.INSUFFICIENT_CONTEXT",
+              "POLICY.SUPPORT.INVOICE_RESEND"
+            ]
+          }
+        },
+        "recommendation_basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "extraction": {
+      "type": "object",
+      "required": [
+        "extraction_version",
+        "category",
+        "urgency",
+        "entities",
+        "asks",
+        "deadlines",
+        "sensitive_claims",
+        "summary",
+        "extraction_confidence",
+        "missing_fields"
+      ],
+      "properties": {
+        "extraction_version": {
+          "const": "v0.1"
+        },
+        "category": {
+          "enum": [
+            "support",
+            "sales",
+            "billing",
+            "legal",
+            "security",
+            "hr",
+            "medical",
+            "personal",
+            "other"
+          ]
+        },
+        "urgency": {
+          "enum": ["low", "normal", "high", "critical"]
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "value"],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "asks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ask_type", "description"],
+            "properties": {
+              "ask_type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "deadlines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["raw"],
+            "properties": {
+              "raw": {
+                "type": "string"
+              },
+              "interpreted_date": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "sensitive_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "extraction_confidence": {
+          "enum": ["low", "medium", "high"]
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "humanDecision": {
+      "type": "object",
+      "required": ["status", "reviewer", "decision", "notes"],
+      "properties": {
+        "status": {
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "reviewer": {
+          "type": ["string", "null"]
+        },
+        "decision": {
+          "enum": [
+            "reply",
+            "request_more_info",
+            "escalate",
+            "do_not_reply",
+            "manual_review",
+            null
+          ]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "aiAuditRecord": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "extraction",
+        "signals",
+        "policy_reference",
+        "ai_assessment",
+        "decision_trace",
+        "human_decision",
+        "timestamp",
+        "contract_version"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "AI_AUDIT_RECORD"
+        },
+        "extraction": {
+          "$ref": "#/$defs/extraction"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/riskSignal"
+          }
+        },
+        "policy_reference": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/policyRef"
+          }
+        },
+        "ai_assessment": {
+          "type": "object",
+          "required": [
+            "risk",
+            "recommendation",
+            "draft_reply",
+            "policy_refs",
+            "decision_trace"
+          ],
+          "properties": {
+            "risk": {
+              "type": "object",
+              "required": [
+                "overall_severity",
+                "signals",
+                "blocked",
+                "block_reasons"
+              ],
+              "properties": {
+                "overall_severity": {
+                  "enum": ["none", "low", "medium", "high", "critical"]
+                },
+                "signals": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/riskSignal"
+                  }
+                },
+                "blocked": {
+                  "type": "boolean"
+                },
+                "block_reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "recommendation": {
+              "type": "object",
+              "required": [
+                "recommended_action",
+                "routing",
+                "rationale"
+              ],
+              "properties": {
+                "recommended_action": {
+                  "enum": [
+                    "reply",
+                    "request_more_info",
+                    "escalate",
+                    "do_not_reply",
+                    "manual_review"
+                  ]
+                },
+                "routing": {
+                  "enum": [
+                    "owner",
+                    "legal",
+                    "security",
+                    "billing",
+                    "support",
+                    "hr",
+                    "manual_review"
+                  ]
+                },
+                "rationale": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "draft_reply": {
+              "type": "object",
+              "required": ["enabled", "text"],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/policyRef"
+              }
+            },
+            "decision_trace": {
+              "$ref": "#/$defs/decisionTrace"
+            }
+          },
+          "additionalProperties": false
+        },
+        "decision_trace": {
+          "$ref": "#/$defs/decisionTrace"
+        },
+        "human_decision": {
+          "$ref": "#/$defs/humanDecision"
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_version": {
+          "const": "v0.5"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

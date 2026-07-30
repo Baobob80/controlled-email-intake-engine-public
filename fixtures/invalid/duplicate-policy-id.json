@@ -1,0 +1,28 @@
+[
+  {
+    "id": "POL-SEC-DUP-001",
+    "version": "1.0.0",
+    "status": "active",
+    "title": "Duplicate Policy Test A",
+    "category": "security",
+    "scope": {},
+    "description": "Test policy A",
+    "references": [],
+    "constraints": [],
+    "applicability": {},
+    "metadata": {}
+  },
+  {
+    "id": "POL-SEC-DUP-001",
+    "version": "1.0.0",
+    "status": "active",
+    "title": "Duplicate Policy Test B",
+    "category": "security",
+    "scope": {},
+    "description": "Test policy B",
+    "references": [],
+    "constraints": [],
+    "applicability": {},
+    "metadata": {}
+  }
+]

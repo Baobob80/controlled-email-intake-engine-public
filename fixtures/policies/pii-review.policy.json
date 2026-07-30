@@ -1,0 +1,52 @@
+{
+  "id": "POLICY.LEGAL.THREATS",
+  "version": "v0.1",
+  "status": "active",
+  "title": "Legal threat escalation",
+  "category": "compliance",
+  "scope": {
+    "intake_channels": ["email"],
+    "signal_codes": ["LEGAL_THREAT"],
+    "severity_levels": ["medium", "high", "critical"],
+    "domains": ["legal", "threats", "escalation"]
+  },
+  "description": "Defines handling expectations for inbound content that contains legal threats or escalatory legal language.",
+  "rationale": "Legal threat signals require deterministic policy reference attachment and human review.",
+  "references": [
+    {
+      "ref_id": "legal_threats",
+      "source_type": "internal",
+      "source_name": "Legal Threats Policy",
+      "locator": "docs/policy/legal_threats.md"
+    }
+  ],
+  "constraints": [
+    {
+      "code": "HUMAN_REVIEW_REQUIRED",
+      "description": "Legal threat related content must be reviewed by a human before final disposition.",
+      "type": "review"
+    },
+    {
+      "code": "ESCALATION_PATH_APPLIES",
+      "description": "Legal threat handling must follow the defined escalation path after human review.",
+      "type": "escalation"
+    }
+  ],
+  "obligations": [
+    {
+      "code": "PRESERVE_CONTEXT",
+      "description": "Relevant context should be preserved for review and escalation."
+    }
+  ],
+  "applicability": {
+    "signal_codes_any": ["LEGAL_THREAT"],
+    "intake_channel_any": ["email"]
+  },
+  "tags": ["legal", "threat", "escalation"],
+  "metadata": {
+    "owner": "governance",
+    "effective_from": "2026-03-12",
+    "created_at": "2026-03-12",
+    "updated_at": "2026-03-12"
+  }
+}

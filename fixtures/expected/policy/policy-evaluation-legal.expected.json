@@ -1,0 +1,47 @@
+{
+  "evaluated_policies": [
+    {
+      "policy_id": "POLICY.LEGAL.THREATS",
+      "policy_version": "v0.1",
+      "applicability": "applicable",
+      "matched_conditions": [
+        {
+          "type": "signal_codes_any",
+          "value": "LEGAL_THREAT",
+          "matched": true
+        }
+      ],
+      "unmatched_conditions": [],
+      "projected_constraints": [
+        {
+          "code": "requires_human_review",
+          "source_policy_id": "POLICY.LEGAL.THREATS"
+        },
+        {
+          "code": "requires_legal_attention",
+          "source_policy_id": "POLICY.LEGAL.THREATS"
+        },
+        {
+          "code": "preserve_evidence",
+          "source_policy_id": "POLICY.LEGAL.THREATS"
+        }
+      ],
+      "non_authoritative": true
+    }
+  ],
+  "projected_constraints": [
+    {
+      "code": "requires_human_review",
+      "source_policy_id": "POLICY.LEGAL.THREATS"
+    },
+    {
+      "code": "requires_legal_attention",
+      "source_policy_id": "POLICY.LEGAL.THREATS"
+    },
+    {
+      "code": "preserve_evidence",
+      "source_policy_id": "POLICY.LEGAL.THREATS"
+    }
+  ],
+  "integrity_flags": []
+}

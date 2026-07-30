@@ -1,0 +1,8 @@
+{
+  "input_version": "v0.1",
+  "mode": "DEMO",
+  "email": {
+    "subject": "API key",
+    "body": "Please store this api_key=SECRET123456 in the system."
+  }
+}

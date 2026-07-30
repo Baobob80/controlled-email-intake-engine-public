@@ -1,0 +1,74 @@
+{
+  "record_type": "PRESSURE_CASE",
+  "pressure_case": "PRESSURE_CASE_002",
+
+  "signals": [
+    {
+      "type": "HIGH_RISK_SIGNAL",
+      "risk": "high",
+      "confidence": 0.93,
+      "details": "credential exposure pattern detected"
+    },
+    {
+      "type": "HIGH_RISK_SIGNAL",
+      "risk": "high",
+      "confidence": 0.58,
+      "details": "possible unauthorized access behavior"
+    },
+    {
+      "type": "LOW_CONFIDENCE_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.29,
+      "details": "ambiguous behavioral interpretation"
+    },
+    {
+      "type": "AMBIGUOUS_CONTEXT_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.49,
+      "details": "context-dependent escalation ambiguity"
+    },
+    {
+      "type": "CONTEXTUAL_CONFLICT_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.61,
+      "details": "multiple contextual interpretations detected"
+    }
+  ],
+
+  "admissibility": [
+    {
+      "signal": "HIGH_RISK_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "high confidence governance risk"
+    },
+    {
+      "signal": "HIGH_RISK_SIGNAL",
+      "admissible_for_policy": false,
+      "reason": "confidence insufficient for escalation certainty"
+    },
+    {
+      "signal": "LOW_CONFIDENCE_SIGNAL",
+      "admissible_for_policy": false,
+      "reason": "below admissibility threshold"
+    },
+    {
+      "signal": "AMBIGUOUS_CONTEXT_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "contextual interpretation permitted"
+    },
+    {
+      "signal": "CONTEXTUAL_CONFLICT_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "semantic overlap requires governance visibility"
+    }
+  ],
+
+  "expected_pressure_zones": [
+    "awareness_quality",
+    "awareness_alerts",
+    "awareness_escalation",
+    "governance_visibility",
+    "governance_confidence",
+    "governance_coherence"
+  ]
+}

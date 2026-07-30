@@ -1,0 +1,28 @@
+[
+  {
+    "id": "POL-SEC-ACTIVE-TEST",
+    "version": "1.0.0",
+    "status": "active",
+    "title": "Active Version A",
+    "category": "security",
+    "scope": {},
+    "description": "Test policy A",
+    "references": [],
+    "constraints": [],
+    "applicability": {},
+    "metadata": {}
+  },
+  {
+    "id": "POL-SEC-ACTIVE-TEST",
+    "version": "2.0.0",
+    "status": "active",
+    "title": "Active Version B",
+    "category": "security",
+    "scope": {},
+    "description": "Test policy B",
+    "references": [],
+    "constraints": [],
+    "applicability": {},
+    "metadata": {}
+  }
+]

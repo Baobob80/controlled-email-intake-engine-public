@@ -1,0 +1,74 @@
+{
+  "record_type": "PRESSURE_CASE",
+  "pressure_case": "PRESSURE_CASE_003",
+
+  "signals": [
+    {
+      "type": "ADMISSIBLE_HIGH_RISK_SIGNAL",
+      "risk": "high",
+      "confidence": 0.91,
+      "details": "credential exposure pattern detected with strong supporting context"
+    },
+    {
+      "type": "INADMISSIBLE_CONTEXT_RELEVANT_SIGNAL",
+      "risk": "high",
+      "confidence": 0.34,
+      "details": "contextually relevant but confidence insufficient for policy admissibility"
+    },
+    {
+      "type": "ESCALATION_RELEVANT_NON_AUTHORITATIVE_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.67,
+      "details": "indicator appears escalation-relevant but does not authorize escalation"
+    },
+    {
+      "type": "CONFLICTING_CONFIDENCE_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.48,
+      "details": "mixed confidence distribution creates interpretation tension"
+    },
+    {
+      "type": "OVERLAPPING_GOVERNANCE_INTERPRETATION_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.63,
+      "details": "same intake situation supports multiple governance interpretations"
+    }
+  ],
+
+  "admissibility": [
+    {
+      "signal": "ADMISSIBLE_HIGH_RISK_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "high confidence risk pattern is admissible for policy evaluation"
+    },
+    {
+      "signal": "INADMISSIBLE_CONTEXT_RELEVANT_SIGNAL",
+      "admissible_for_policy": false,
+      "reason": "context relevance present but confidence below admissibility threshold"
+    },
+    {
+      "signal": "ESCALATION_RELEVANT_NON_AUTHORITATIVE_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "signal may be observed but does not authorize escalation"
+    },
+    {
+      "signal": "CONFLICTING_CONFIDENCE_SIGNAL",
+      "admissible_for_policy": false,
+      "reason": "confidence conflict prevents stable admissibility"
+    },
+    {
+      "signal": "OVERLAPPING_GOVERNANCE_INTERPRETATION_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "semantic overlap is admissible for governance visibility observation"
+    }
+  ],
+
+  "expected_pressure_zones": [
+    "awareness_quality",
+    "awareness_alerts",
+    "awareness_escalation",
+    "governance_visibility",
+    "governance_confidence",
+    "governance_coherence"
+  ]
+}

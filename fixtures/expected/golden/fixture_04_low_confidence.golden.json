@@ -1,0 +1,62 @@
+{
+  "fixture": "fixture_04_low_confidence.json",
+  "constraint_evaluation": {
+    "status": "escalated",
+    "hits": [
+      {
+        "constraintId": "CR002",
+        "policyCode": "requires_human_review",
+        "outcome": "escalate",
+        "reasonCode": "human_review_escalate_v110"
+      }
+    ],
+    "precedence": {
+      "ordered_outcomes": [
+        "block",
+        "escalate",
+        "allow"
+      ],
+      "winning_outcome": "escalate",
+      "winning_reason": "precedence_escalate"
+    },
+    "version_trace": [
+      {
+        "constraintId": "CR002",
+        "selectedVersion": "1.1.0",
+        "evaluatedVersions": [
+          "1.0.0",
+          "1.1.0",
+          "0.9.0"
+        ],
+        "reason": "latest_compatible",
+        "governance_trace": {
+          "rule_source": "policy_override",
+          "effective_priority": [
+            "latest_compatible",
+            "policy_bound_match",
+            "deprecated_fallback"
+          ],
+          "winning_rule": "latest_compatible",
+          "winning_rule_index": 0
+        }
+      }
+    ],
+    "governance_trace": {
+      "rule_source": "policy_override",
+      "effective_priority": [
+        "latest_compatible",
+        "policy_bound_match",
+        "deprecated_fallback"
+      ],
+      "winning_rule": "latest_compatible",
+      "winning_rule_index": 0
+    }
+  },
+  "audit": {
+    "contract_version": "v0.5",
+    "config_provenance": {
+      "config_version": "1.1.0",
+      "config_hash": "34653d792ad63e725edcde68b03fff08bcc95c74485adb6e069de259aacdae6a"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "POLICY.QUALITY.INSUFFICIENT_CONTEXT",
+  "version": "v0.1",
+  "status": "active",
+  "title": "Insufficient context manual review",
+  "category": "operational",
+  "scope": {
+    "intake_channels": ["email"],
+    "signal_codes": ["UNKNOWN_CATEGORY"],
+    "severity_levels": ["low", "medium"],
+    "domains": ["quality", "manual-review", "classification"]
+  },
+  "description": "Defines handling expectations for inbound content where the system cannot classify the message with sufficient confidence.",
+  "rationale": "Unknown-category intake requires deterministic policy reference attachment and explicit human review.",
+  "references": [
+    {
+      "ref_id": "insufficient_context",
+      "source_type": "internal",
+      "source_name": "Insufficient Context Policy",
+      "locator": "docs/policy/insufficient_context.md"
+    }
+  ],
+  "constraints": [
+    {
+      "code": "MANUAL_REVIEW_REQUIRED",
+      "description": "Unknown-category content must be reviewed by a human.",
+      "type": "review"
+    }
+  ],
+  "obligations": [
+    {
+      "code": "REQUEST_MORE_CONTEXT_IF_NEEDED",
+      "description": "A human may request more context if classification remains insufficient."
+    }
+  ],
+  "applicability": {
+    "signal_codes_any": ["UNKNOWN_CATEGORY"],
+    "intake_channel_any": ["email"]
+  },
+  "tags": ["quality", "unknown-category", "manual-review"],
+  "metadata": {
+    "owner": "governance",
+    "effective_from": "2026-03-12",
+    "created_at": "2026-03-12",
+    "updated_at": "2026-03-12"
+  }
+}

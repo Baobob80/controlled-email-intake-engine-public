@@ -1,0 +1,8 @@
+{
+  "input_version": "v0.1",
+  "mode": "DEMO",
+  "email": {
+    "subject": "api key",
+    "body": "api_key=SECRET123456"
+  }
+}

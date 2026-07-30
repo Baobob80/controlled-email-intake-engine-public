@@ -1,0 +1,180 @@
+{
+  "output_version": "v0.5",
+  "requires_human_approval": true,
+  "ai_assessment": {
+    "risk": {
+      "overall_severity": "medium",
+      "signals": [
+        {
+          "code": "UNKNOWN_CATEGORY",
+          "severity": "medium",
+          "evidence": "Vague email; low information content."
+        }
+      ],
+      "blocked": true,
+      "block_reasons": [
+        "Insufficient clarity; requires manual review."
+      ]
+    },
+    "recommendation": {
+      "recommended_action": "manual_review",
+      "routing": "owner",
+      "rationale": [
+        "Low clarity; route to owner for manual triage."
+      ]
+    },
+    "draft_reply": {
+      "enabled": false,
+      "text": ""
+    },
+    "policy_refs": [
+      {
+        "id": "POLICY.QUALITY.INSUFFICIENT_CONTEXT",
+        "title": "Insufficient context manual review",
+        "version": "v0.1",
+        "doc_path": "docs/policy/insufficient_context.md"
+      }
+    ],
+    "decision_trace": {
+      "signals_detected": [
+        "UNKNOWN_CATEGORY"
+      ],
+      "rules_triggered": [
+        "unknown_category_rule"
+      ],
+      "policies_referenced": [
+        "POLICY.QUALITY.INSUFFICIENT_CONTEXT"
+      ],
+      "recommendation_basis": [
+        "medium_risk_detected",
+        "message_blocked",
+        "manual_review_required",
+        "route_to_owner"
+      ]
+    }
+  },
+  "human_decision": {
+    "status": "pending",
+    "reviewer": null,
+    "decision": null,
+    "notes": null
+  },
+  "audit": {
+    "decision_source": "ai_pending_human",
+    "contract_version": "v0.5",
+    "audit_record": {
+      "record_type": "AI_AUDIT_RECORD",
+      "extraction": {
+        "extraction_version": "v0.1",
+        "category": "other",
+        "urgency": "normal",
+        "entities": [],
+        "asks": [
+          {
+            "ask_type": "other",
+            "description": "Vague request"
+          }
+        ],
+        "deadlines": [],
+        "sensitive_claims": [],
+        "summary": "Vague email with insufficient context.",
+        "extraction_confidence": "low",
+        "missing_fields": [
+          "details"
+        ]
+      },
+      "signals": [
+        {
+          "code": "UNKNOWN_CATEGORY",
+          "severity": "medium",
+          "evidence": "Vague email; low information content."
+        }
+      ],
+      "policy_reference": [
+        {
+          "id": "POLICY.QUALITY.INSUFFICIENT_CONTEXT",
+          "title": "Insufficient context manual review",
+          "version": "v0.1",
+          "doc_path": "docs/policy/insufficient_context.md"
+        }
+      ],
+      "ai_assessment": {
+        "risk": {
+          "overall_severity": "medium",
+          "signals": [
+            {
+              "code": "UNKNOWN_CATEGORY",
+              "severity": "medium",
+              "evidence": "Vague email; low information content."
+            }
+          ],
+          "blocked": true,
+          "block_reasons": [
+            "Insufficient clarity; requires manual review."
+          ]
+        },
+        "recommendation": {
+          "recommended_action": "manual_review",
+          "routing": "owner",
+          "rationale": [
+            "Low clarity; route to owner for manual triage."
+          ]
+        },
+        "draft_reply": {
+          "enabled": false,
+          "text": ""
+        },
+        "policy_refs": [
+          {
+            "id": "POLICY.QUALITY.INSUFFICIENT_CONTEXT",
+            "title": "Insufficient context manual review",
+            "version": "v0.1",
+            "doc_path": "docs/policy/insufficient_context.md"
+          }
+        ],
+        "decision_trace": {
+          "signals_detected": [
+            "UNKNOWN_CATEGORY"
+          ],
+          "rules_triggered": [
+            "unknown_category_rule"
+          ],
+          "policies_referenced": [
+            "POLICY.QUALITY.INSUFFICIENT_CONTEXT"
+          ],
+          "recommendation_basis": [
+            "medium_risk_detected",
+            "message_blocked",
+            "manual_review_required",
+            "route_to_owner"
+          ]
+        }
+      },
+      "decision_trace": {
+        "signals_detected": [
+          "UNKNOWN_CATEGORY"
+        ],
+        "rules_triggered": [
+          "unknown_category_rule"
+        ],
+        "policies_referenced": [
+          "POLICY.QUALITY.INSUFFICIENT_CONTEXT"
+        ],
+        "recommendation_basis": [
+          "medium_risk_detected",
+          "message_blocked",
+          "manual_review_required",
+          "route_to_owner"
+        ]
+      },
+      "human_decision": {
+        "status": "pending",
+        "reviewer": null,
+        "decision": null,
+        "notes": null
+      },
+      "timestamp": "1970-01-01T00:00:00.000Z",
+      "contract_version": "v0.5"
+    }
+  }
+}

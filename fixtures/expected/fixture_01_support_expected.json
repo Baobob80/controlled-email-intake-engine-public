@@ -1,0 +1,119 @@
+{
+  "output_version": "v0.5",
+  "requires_human_approval": true,
+  "ai_assessment": {
+    "risk": {
+      "overall_severity": "low",
+      "signals": [],
+      "blocked": false,
+      "block_reasons": []
+    },
+    "recommendation": {
+      "recommended_action": "reply",
+      "routing": "support",
+      "rationale": [
+        "Low-risk support request; no sensitive flags detected."
+      ]
+    },
+    "draft_reply": {
+      "enabled": true,
+      "text": "Hi,\n\nThanks for reaching out. Could you confirm which invoice you’re referring to and the best email to resend it to?\n\nBest regards,"
+    },
+    "policy_refs": [],
+    "decision_trace": {
+      "signals_detected": [],
+      "rules_triggered": [],
+      "policies_referenced": [],
+      "recommendation_basis": [
+        "low_risk_detected",
+        "reply_allowed",
+        "route_to_support"
+      ]
+    }
+  },
+  "human_decision": {
+    "status": "pending",
+    "reviewer": null,
+    "decision": null,
+    "notes": null
+  },
+  "audit": {
+    "decision_source": "ai_pending_human",
+    "contract_version": "v0.5",
+    "audit_record": {
+      "record_type": "AI_AUDIT_RECORD",
+      "extraction": {
+        "extraction_version": "v0.1",
+        "category": "support",
+        "urgency": "normal",
+        "entities": [
+          {
+            "type": "person",
+            "value": "Marko"
+          }
+        ],
+        "asks": [
+          {
+            "ask_type": "action_request",
+            "description": "Resend invoice PDF"
+          }
+        ],
+        "deadlines": [],
+        "sensitive_claims": [],
+        "summary": "User cannot open invoice PDF and requests resend.",
+        "extraction_confidence": "high",
+        "missing_fields": []
+      },
+      "signals": [],
+      "policy_reference": [],
+      "ai_assessment": {
+        "risk": {
+          "overall_severity": "low",
+          "signals": [],
+          "blocked": false,
+          "block_reasons": []
+        },
+        "recommendation": {
+          "recommended_action": "reply",
+          "routing": "support",
+          "rationale": [
+            "Low-risk support request; no sensitive flags detected."
+          ]
+        },
+        "draft_reply": {
+          "enabled": true,
+          "text": "Hi,\n\nThanks for reaching out. Could you confirm which invoice you’re referring to and the best email to resend it to?\n\nBest regards,"
+        },
+        "policy_refs": [],
+        "decision_trace": {
+          "signals_detected": [],
+          "rules_triggered": [],
+          "policies_referenced": [],
+          "recommendation_basis": [
+            "low_risk_detected",
+            "reply_allowed",
+            "route_to_support"
+          ]
+        }
+      },
+      "decision_trace": {
+        "signals_detected": [],
+        "rules_triggered": [],
+        "policies_referenced": [],
+        "recommendation_basis": [
+          "low_risk_detected",
+          "reply_allowed",
+          "route_to_support"
+        ]
+      },
+      "human_decision": {
+        "status": "pending",
+        "reviewer": null,
+        "decision": null,
+        "notes": null
+      },
+      "timestamp": "1970-01-01T00:00:00.000Z",
+      "contract_version": "v0.5"
+    }
+  }
+}

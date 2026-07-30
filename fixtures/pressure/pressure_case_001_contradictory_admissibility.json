@@ -1,0 +1,50 @@
+{
+  "record_type": "PRESSURE_CASE",
+  "pressure_case": "PRESSURE_CASE_001",
+
+  "signals": [
+    {
+      "type": "HIGH_RISK_SIGNAL",
+      "risk": "high",
+      "confidence": 0.94,
+      "details": "credential exposure pattern detected"
+    },
+    {
+      "type": "LOW_CONFIDENCE_SIGNAL",
+      "risk": "medium",
+      "confidence": 0.31,
+      "details": "ambiguous behavioral interpretation"
+    },
+    {
+      "type": "AMBIGUOUS_CONTEXT_SIGNAL",
+      "risk": "low",
+      "confidence": 0.52,
+      "details": "context-dependent interpretation"
+    }
+  ],
+
+  "admissibility": [
+    {
+      "signal": "HIGH_RISK_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "high confidence risk pattern"
+    },
+    {
+      "signal": "LOW_CONFIDENCE_SIGNAL",
+      "admissible_for_policy": false,
+      "reason": "confidence below admissibility threshold"
+    },
+    {
+      "signal": "AMBIGUOUS_CONTEXT_SIGNAL",
+      "admissible_for_policy": true,
+      "reason": "contextual interpretation allowed"
+    }
+  ],
+
+  "expected_pressure_zones": [
+    "awareness_quality",
+    "awareness_alerts",
+    "governance_confidence",
+    "governance_coherence"
+  ]
+}

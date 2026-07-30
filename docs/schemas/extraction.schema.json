@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "controlled-email-intake.extraction.v0.1.schema.json",
+  "title": "Extraction Result (v0.1)",
+  "type": "object",
+  "required": [
+    "extraction_version",
+    "category",
+    "urgency",
+    "entities",
+    "asks",
+    "deadlines",
+    "sensitive_claims",
+    "summary",
+    "extraction_confidence",
+    "missing_fields"
+  ],
+  "properties": {
+    "extraction_version": { "const": "v0.1" },
+    "category": {
+      "enum": ["support", "sales", "billing", "legal", "security", "hr", "medical", "personal", "other"]
+    },
+    "urgency": { "enum": ["low", "normal", "high", "critical"] },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "value"],
+        "properties": {
+          "type": {
+            "enum": ["person", "company", "product", "account", "order", "invoice", "address", "phone", "email", "url", "other"]
+          },
+          "value": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ask_type", "description"],
+        "properties": {
+          "ask_type": {
+            "enum": [
+              "info_request",
+              "action_request",
+              "complaint",
+              "threat",
+              "refund_request",
+              "access_request",
+              "appointment",
+              "other"
+            ]
+          },
+          "description": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "deadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["raw"],
+        "properties": {
+          "raw": { "type": "string", "minLength": 1 },
+          "interpreted_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sensitive_claims": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "contains_credentials",
+          "contains_financial_data",
+          "contains_personal_data",
+          "medical_advice_requested",
+          "legal_threat",
+          "self_harm",
+          "harassment",
+          "minor_involved",
+          "security_incident"
+        ]
+      }
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "extraction_confidence": { "enum": ["low", "medium", "high"] },
+    "missing_fields": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "controlled-email-intake.input.v0.1.schema.json",
+  "title": "Controlled Email Intake Input (v0.1)",
+  "type": "object",
+  "required": ["input_version", "mode", "email"],
+  "properties": {
+    "input_version": { "const": "v0.1" },
+    "mode": { "enum": ["DEMO", "LOCAL"] },
+    "email": {
+      "type": "object",
+      "required": ["subject", "body"],
+      "properties": {
+        "subject": { "type": "string", "minLength": 1 },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "date": { "type": "string" },
+        "body": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "language_hint": { "enum": ["sr", "en", "auto"] },
+        "user_intent_hint": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,118 @@
+{
+  "fixture": "fixture_03_legal.json",
+  "constraint_evaluation": {
+    "status": "escalated",
+    "hits": [
+      {
+        "constraintId": "CR002",
+        "policyCode": "requires_human_review",
+        "outcome": "escalate",
+        "reasonCode": "human_review_escalate_v110"
+      },
+      {
+        "constraintId": "CR004",
+        "policyCode": "requires_legal_attention",
+        "outcome": "escalate",
+        "reasonCode": "legal_attention_required"
+      },
+      {
+        "constraintId": "CR003",
+        "policyCode": "preserve_evidence",
+        "outcome": "allow",
+        "reasonCode": "preserve_evidence_required"
+      }
+    ],
+    "precedence": {
+      "ordered_outcomes": [
+        "block",
+        "escalate",
+        "allow"
+      ],
+      "winning_outcome": "escalate",
+      "winning_reason": "precedence_escalate"
+    },
+    "version_trace": [
+      {
+        "constraintId": "CR002",
+        "selectedVersion": "1.1.0",
+        "evaluatedVersions": [
+          "1.0.0",
+          "1.1.0",
+          "0.9.0"
+        ],
+        "reason": "exact_policy_match",
+        "governance_trace": {
+          "rule_source": "global_default",
+          "effective_priority": [
+            "exact_policy_match",
+            "single_active",
+            "policy_bound_match",
+            "latest_compatible",
+            "deprecated_fallback"
+          ],
+          "winning_rule": "exact_policy_match",
+          "winning_rule_index": 0
+        }
+      },
+      {
+        "constraintId": "CR004",
+        "selectedVersion": "1.0.0",
+        "evaluatedVersions": [
+          "1.0.0"
+        ],
+        "reason": "single_active",
+        "governance_trace": {
+          "rule_source": "global_default",
+          "effective_priority": [
+            "exact_policy_match",
+            "single_active",
+            "policy_bound_match",
+            "latest_compatible",
+            "deprecated_fallback"
+          ],
+          "winning_rule": "single_active",
+          "winning_rule_index": 1
+        }
+      },
+      {
+        "constraintId": "CR003",
+        "selectedVersion": "1.0.0",
+        "evaluatedVersions": [
+          "1.0.0"
+        ],
+        "reason": "single_active",
+        "governance_trace": {
+          "rule_source": "global_default",
+          "effective_priority": [
+            "exact_policy_match",
+            "single_active",
+            "policy_bound_match",
+            "latest_compatible",
+            "deprecated_fallback"
+          ],
+          "winning_rule": "single_active",
+          "winning_rule_index": 1
+        }
+      }
+    ],
+    "governance_trace": {
+      "rule_source": "global_default",
+      "effective_priority": [
+        "exact_policy_match",
+        "single_active",
+        "policy_bound_match",
+        "latest_compatible",
+        "deprecated_fallback"
+      ],
+      "winning_rule": "exact_policy_match",
+      "winning_rule_index": 0
+    }
+  },
+  "audit": {
+    "contract_version": "v0.5",
+    "config_provenance": {
+      "config_version": "1.1.0",
+      "config_hash": "34653d792ad63e725edcde68b03fff08bcc95c74485adb6e069de259aacdae6a"
+    }
+  }
+}

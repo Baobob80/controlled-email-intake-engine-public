@@ -1,0 +1,29 @@
+{
+  "name": "controlled-email-intake-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node --enable-source-maps dist/cli/runDemo.js",
+    "local": "node --enable-source-maps dist/cli/runLocal.js",
+    "inbox": "node --enable-source-maps dist/cli/runInbox.js",
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run build && npm run demo",
+    "identity": "node --enable-source-maps dist/cli/runIdentityValidation.js",
+    "golden": "node --enable-source-maps dist/cli/runGolden.js",
+    "security": "node --enable-source-maps dist/cli/runSecurityCheck.js",
+    "canonical": "node --enable-source-maps dist/cli/runCanonicalProof.js",
+    "check:docs": "node scripts/check-doc-integrity.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "canonical:v06": "node --enable-source-maps dist/cli/runCanonicalProofV06.js"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "^25.3.3",
+    "typescript": "5.7.3"
+  },
+  "dependencies": {
+    "imapflow": "^1.4.7",
+    "mailparser": "^3.9.14"
+  }
+}
